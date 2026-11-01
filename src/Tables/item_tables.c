@@ -11365,9 +11365,9 @@ const struct Item gItemData[] =
 		.secondaryId = 0
 	},
 	{
-		.name = {_W, _i, _s, _h, _SPACE, _P, _i, _e, _c, _e, _END},
+		.name = {_4, _HYPHEN, _K, _o, _m, _a, _END},
 		.itemId = ITEM_WISHING_PIECE,
-		.price = 6000,
+		.price = 50,
 		.holdEffect = 0,
 		.holdEffectParam = 0,
 		.description = DESC_WISHING_PIECE,

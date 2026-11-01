@@ -52,7 +52,7 @@
 #define ITEM_BLUE_SHARD 49                      //UNUSED
 #define ITEM_YELLOW_SHARD 50                    //UNUSED
 #define ITEM_GREEN_SHARD 51                     //UNUSED
-#define ITEM_RAGE_CANDY_BAR 52                  //
+#define ITEM_RAGE_CANDY_BAR 52                  //AVAILABLE - LIMITED
 #define ITEM_OLD_GATEAU 53                      //
 #define ITEM_CASTELIACONE 54                    //
 #define ITEM_LUMIOSE_GALETTE 55                 //
@@ -118,7 +118,7 @@
 #define ITEM_BIG_NUGGET 115                     //AVAILABLE - LIMITED
 #define ITEM_HONEY 116                          //AVAILABLE
 #define ITEM_PRETTY_WING 117                    //
-#define ITEM_OVAL_STONE 118                     //
+#define ITEM_OVAL_STONE 118                     //UNUSED
 #define ITEM_RAZOR_CLAW 119                     //
 #define ITEM_RAZOR_FANG 120                     //
 #define ITEM_ORANGE_MAIL 121                    //UNUSED
@@ -183,7 +183,7 @@
 #define ITEM_BRIGHT_POWDER 179                  //
 #define ITEM_WHITE_HERB 180                     //
 #define ITEM_MACHO_BRACE 181                    //
-#define ITEM_EXP_SHARE 182                      //
+#define ITEM_EXP_SHARE 182                      //AVAILABLE - LIMITED
 #define ITEM_QUICK_CLAW 183                     //
 #define ITEM_SOOTHE_BELL 184                    //
 #define ITEM_MENTAL_HERB 185                    //
@@ -196,7 +196,7 @@
 #define ITEM_DEEP_SEA_TOOTH 192                 //UNUSED
 #define ITEM_DEEP_SEA_SCALE 193                 //UNUSED
 #define ITEM_SMOKE_BALL 194                     //
-#define ITEM_EVERSTONE 195                      //
+#define ITEM_EVERSTONE 195                      //AVAILABLE - LIMITED
 #define ITEM_FOCUS_BAND 196                     //
 #define ITEM_LUCKY_EGG 197                      //AVAILABLE
 #define ITEM_SCOPE_LENS 198                     //
@@ -343,14 +343,14 @@
 #define ITEM_TM48 0x150                         //
 #define ITEM_TM49 0x151                         //
 #define ITEM_TM50 0x152                         //
-#define ITEM_HM01_ROCKSMASH 0x153                     //
-#define ITEM_HM02_FLASH 0x154                     //
-#define ITEM_HM03_PLUCK 0x155                    //
-#define ITEM_HM04_FLY 0x156                //
-#define ITEM_HM05_STRENGTH 0x157                    //
-#define ITEM_HM06_SURF 0x158              //
+#define ITEM_HM01_ROCKSMASH 0x153               //
+#define ITEM_HM02_FLASH 0x154                   //
+#define ITEM_HM03_PLUCK 0x155                   //
+#define ITEM_HM04_FLY 0x156                     //
+#define ITEM_HM05_STRENGTH 0x157                //
+#define ITEM_HM06_SURF 0x158                    //
 #define ITEM_HM07_ROCKCLIMB 0x159               //
-#define ITEM_HM08_WATERFALL 0x15A              //
+#define ITEM_HM08_WATERFALL 0x15A               //
 
 //New TMs
 #define ITEM_TM51 376                           //
@@ -609,7 +609,7 @@ enum MoreItems
     ITEM_YELLOW_APRICORN,                       //
 
     // Relic Items
-    ITEM_RELIC_COPPER,                          //
+    ITEM_RELIC_COPPER,                          //AVAILABLE - LIMITED
     ITEM_RELIC_SILVER,                          //
     ITEM_RELIC_GOLD,                            //
     ITEM_RELIC_VASE,                            //
@@ -633,7 +633,7 @@ enum MoreItems
     ITEM_ODD_KEYSTONE,                          //UNUSED
     ITEM_BOTTLE_CAP,                            //
     ITEM_GOLD_BOTTLE_CAP,                       //
-    ITEM_WISHING_PIECE,                         //UNUSED
+    ITEM_WISHING_PIECE,                         //AVAILABLE - LIMITED - 4-KOMA
 
     // EV Gain Items
     ITEM_POWER_BRACER,                          //
@@ -670,7 +670,7 @@ enum MoreItems
     ITEM_ICE_GEM,                               //
     ITEM_DRAGON_GEM,                            //
     ITEM_DARK_GEM,                              //
-    ITEM_FAIRY_GEM                              //
+    ITEM_FAIRY_GEM                              //AVAILABLE - LIMITED
 };
 
 enum NewBattleHoldItems
@@ -715,7 +715,7 @@ enum NewBattleHoldItems
     ITEM_EJECT_BUTTON,                          //
     ITEM_WEAKNESS_POLICY,                       //
     ITEM_ASSAULT_VEST,                          //
-    ITEM_LUMINOUS_MOSS,                         //
+    ITEM_LUMINOUS_MOSS,                         //AVAILABLE - LIMITED
     ITEM_SNOWBALL,                              //
     ITEM_SAFETY_GOGGLES,                        //
     ITEM_ADRENALINE_ORB,                        //
@@ -792,7 +792,7 @@ enum NewBattleHoldItems
 #define ITEM_PELLET_FIRE 	0x30A               //AVAILABLE - LIMITED
 #define ITEM_PELLET_WATER 	0x30B               //AVAILABLE
 #define ITEM_PELLET_ELECTRIC 	0x30C           //
-#define ITEM_PELLET_ROCK 	0x30D               //
+#define ITEM_PELLET_ROCK 	0x30D               //AVAILABLE - LIMITED
 #define ITEM_PELLET_GROUND 	0x30E               //AVAILABLE - LIMITED
 #define ITEM_PELLET_ICE 	0x30F               //AVAILABLE
 #define ITEM_PELLET_FLYING 	0x310               //AVAILABLE
@@ -832,10 +832,10 @@ enum NewBattleHoldItems
 #define ITEM_BITTER_PILEATED_BERRY 0x330        //SH
 #define ITEM_BITTER_DESICCATED_BERRY 0x331      //R9
 #define ITEM_SPICY_ADULT_BERRY 0x332            //WW
-#define ITEM_BITTER_ADULT_BERRY 0x333           //R4
+#define ITEM_BITTER_ADULT_BERRY 0x333           //R5
 #define ITEM_BITTER_MAN_AT_BERRY 0x334          //Complex
 #define ITEM_BITTER_VEHEAMOTH_BERRY 0x335       //EC
-#define ITEM_BITTER_PYROCLASTIC_BERRY 0x336     //R5
+#define ITEM_BITTER_PYROCLASTIC_BERRY 0x336     //R4
 #define ITEM_BITTER_GREATER_BERRY 0x337         //HoH
 #define ITEM_BITTER_FLUTTER_BERRY 0x338         //Subzero
 #define ITEM_BITTER_BOG_BERRY 0x339             //MudPit
