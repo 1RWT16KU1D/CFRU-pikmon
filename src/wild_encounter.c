@@ -622,12 +622,20 @@ static bool8 TryGenerateWildMon(const struct WildPokemonInfo* wildMonInfo, u8 ar
 	u8 level;
 	u8 wildMonIndex = 0;
 	u8 monsCount = 0;
+	u8 rareTries = 0;
 
 	if (area == WILD_AREA_LAND)
 		monsCount = LAND_WILD_COUNT;
 	else if (area == WILD_AREA_WATER)
 		monsCount = WATER_WILD_COUNT;
 	
+	if (CheckBagHasItem(ITEM_RARE_CHARM, 1) > 0)
+	{
+		rareTries = 4;
+	}
+
+	RETRY_MON_ROLL:
+
 	if (monsCount != 0)
 	{
 		if (TryGetAbilityInfluencedWildMonIndex(wildMonInfo->wildPokemon, TYPE_STEEL, ABILITY_MAGNETPULL, &wildMonIndex, monsCount))
@@ -659,6 +667,12 @@ static bool8 TryGenerateWildMon(const struct WildPokemonInfo* wildMonInfo, u8 ar
 	}
 
 SKIP_INDEX_SEARCH:
+
+	if((rareTries > 2 && GetSetPokedexFlag(SpeciesToNationalPokedexNum(wildMonInfo->wildPokemon[wildMonIndex].species), FLAG_GET_SEEN))
+	|| (rareTries > 0 && GetSetPokedexFlag(SpeciesToNationalPokedexNum(wildMonInfo->wildPokemon[wildMonIndex].species), FLAG_GET_CAUGHT))){
+		rareTries--;
+		goto RETRY_MON_ROLL;
+	}
 
 	level = ChooseWildMonLevel(&wildMonInfo->wildPokemon[wildMonIndex]);
 

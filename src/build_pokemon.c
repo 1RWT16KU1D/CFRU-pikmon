@@ -4256,6 +4256,74 @@ static void CheckShinyMon(struct Pokemon* mon)
 		}
 		#endif
 
+   		int i;
+		u8 targetColor = gBaseStats[GetMonData(mon, MON_DATA_SPECIES, NULL)].shinyColor;
+		for (i = 0; i < PARTY_SIZE; i++)
+		{
+			u8 monSpecies = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL);
+			u8 monColor = gBaseStats[monSpecies].bodyColor;
+			if (IsMonShiny(&gPlayerParty[i]))
+			{
+				monColor = gBaseStats[monSpecies].shinyColor;
+			}
+
+			u8 ColorChange = 100;
+			if (monSpecies == SPECIES_PELLETPOSY && ItemId_GetHoldEffect(gPlayerParty[i].item) == ITEM_EFFECT_PELLET){
+				ColorChange = ItemId_GetHoldEffectParam(gBattleMons[gBankFainted].item);
+				
+				switch(ColorChange){
+					case TYPE_FIRE:
+					case TYPE_FIGHTING:
+						monColor=BODY_COLOR_RED;
+						break;
+					case TYPE_ROCK:
+					case TYPE_GROUND:
+						monColor=BODY_COLOR_BROWN;
+						break;
+					case TYPE_ELECTRIC:
+					case TYPE_BUG:
+					case TYPE_DRAGON:
+						monColor=BODY_COLOR_YELLOW;
+						break;
+					case TYPE_WATER:
+						monColor=BODY_COLOR_BLUE;
+						break;
+					case TYPE_GHOST:
+					case TYPE_POISON:
+						monColor=BODY_COLOR_PURPLE;
+						break;
+					case TYPE_PSYCHIC:
+					case TYPE_FAIRY:
+						monColor=BODY_COLOR_PINK;
+						break;
+					case TYPE_DARK:
+					case TYPE_MYSTERY:
+						monColor=BODY_COLOR_BLACK;
+						break;
+					case TYPE_FLYING:
+					case TYPE_ICE:
+						monColor=BODY_COLOR_CYAN;
+						break;
+					case TYPE_NORMAL:
+					case TYPE_STEEL:
+						monColor=BODY_COLOR_WHITE;
+						break;
+					case TYPE_GRASS:
+						monColor=BODY_COLOR_GREEN; 
+						break;
+				}
+
+			}
+			
+			if (monColor == targetColor){
+				if (IsShinyOtIdPersonality(otId, Random32()))
+				{
+					forceShiny = TRUE;
+					break;
+				}
+			}
+		}
+
 		if (!forceShiny && gFishingByte) //Currently fishing
 		{
 			u32 i, numTries; //Tries an extra 2 times per Pokemon in the streak up to 40 times

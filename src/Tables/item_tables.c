@@ -1754,8 +1754,8 @@ const u32 *const gItemGraphicsTable[ITEMS_COUNT + 1][2] =
 	{gBag_InterrogationTiles, gBag_InterrogationPal},
 
 	{gBag_InterrogationTiles, gBag_InterrogationPal},//771
-	{gBag_InterrogationTiles, gBag_InterrogationPal},
-	{gBag_InterrogationTiles, gBag_InterrogationPal},
+	{gBagItem_RareCharmTiles, gBagItem_RareCharmPal},
+	{gBagItem_EscapeBootsTiles, gBagItem_EscapeBootsPal},
 	{gBagItem_ShineSpriteTiles, gBagItem_ShineSpritePal},
 	{gBagItem_GiftOfFriendshipTiles, gBagItem_GiftOfFriendshipPal},
 	{gBagItem_Pellet_NormalTiles, gBagItem_Pellet_NormalPal},
@@ -1785,14 +1785,10 @@ const u32 *const gItemGraphicsTable[ITEMS_COUNT + 1][2] =
 	{gBagItem_TreasureGaugeTiles, gBagItem_TreasureGaugePal},
 
 	// Placeholders
-	{gBagItem_TreasureGaugeTiles, gBagItem_TreasureGaugePal},
-	{gBagItem_TreasureGaugeTiles, gBagItem_TreasureGaugePal},
-	{gBagItem_TreasureGaugeTiles, gBagItem_TreasureGaugePal},
-	{gBagItem_TreasureGaugeTiles, gBagItem_TreasureGaugePal},
-	// {gBagItem_mellonBerryTiles, gBagItem_mellonBerryPal},
-	// {gBagItem_softenerTiles, gBagItem_softenerPal},
-	// {gBagItem_napsackTiles, gBagItem_napsackPal},
-	// {gBagItem_gloomyRockTiles, gBagItem_gloomyRockPal},
+	{gBagItem_mellonBerryTiles, gBagItem_mellonBerryPal},
+	{gBagItem_softenerTiles, gBagItem_softenerPal},
+	{gBagItem_napsackTiles, gBagItem_napsackPal},
+	{gBagItem_gloomyRockTiles, gBagItem_gloomyRockPal},
 
 
 	{gBagItem_Flare_CannonTiles, gBagItem_Flare_CannonPal},
@@ -15014,5 +15010,39 @@ const struct Item gItemData[] =
         .battleUseFunc = NULL,
         .secondaryId = 0
     },
+	[ITEM_ESCAPE_BOOTS]
+	{
+		.name = {_E, _s, _c, _a, _p, _e, _SPACE, _B, _o, _o, _t, _s, _END},
+		.itemId = ITEM_ESCAPE_BOOTS,
+		.price = 0,
+		.holdEffect = 0,
+		.holdEffectParam = 0,
+		.description = DESC_ESCAPE_BOOTS,
+		.importance = 1,
+		.unk19 = 0,
+		.pocket = POCKET_KEY_ITEMS,
+		.type = ITEM_USE_BAG_MENU,
+		.fieldUseFunc = FieldUseFunc_OakStopsYou,
+		.battleUsage = 0,
+		.battleUseFunc = NULL,
+		.secondaryId = 0
+	},
+	[ITEM_RARE_CHARM]
+	{
+		.name = {_R, _a, _r, _e, _SPACE, _C, _h, _a, _r, _m, _END},
+		.itemId = ITEM_RARE_CHARM,
+		.price = 0,
+		.holdEffect = 0,
+		.holdEffectParam = 0,
+		.description = DESC_RARE_CHARM,
+		.importance = 1,
+		.unk19 = 0,
+		.pocket = POCKET_KEY_ITEMS,
+		.type = ITEM_USE_BAG_MENU,
+		.fieldUseFunc = FieldUseFunc_OakStopsYou,
+		.battleUsage = 0,
+		.battleUseFunc = NULL,
+		.secondaryId = 0
+	},
 };
 #endif

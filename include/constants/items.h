@@ -785,6 +785,8 @@ enum NewBattleHoldItems
     ITEM_PORTABLE_PC,                           //
 };
 
+#define ITEM_RARE_CHARM 0x304
+#define ITEM_ESCAPE_BOOTS 0x305
 #define ITEM_SHINE_SPRITE 0x306
 #define ITEM_GIFT_OF_FRIENDSHIP 0x307           //
 #define ITEM_PELLET_NORMAL 	0x308               //AVAILABLE
@@ -861,7 +863,7 @@ enum NewBattleHoldItems
 #define ITEM_SPICY_ICE_BERRY 0x34D              //AVAILABLE - BA
 #define ITEM_SPICY_GLOW_BERRY 0x34E             //AVAILABLE - IS
 #define ITEM_BITTER_PROG_BERRY 0x34F            //UNUSED
-#define ITEM_SPICY_MOSS_BERRY 0x350             //WFG
+#define ITEM_SPICY_MOSS_BERRY 0x350             //R3
 #define ITEM_BITTER_MOSS_BERRY 0x351            //AdventureCave
 #define ITEM_BITTER_WATERY_BERRY 0x352          //CoS
 

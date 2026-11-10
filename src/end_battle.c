@@ -577,6 +577,10 @@ bool8 TryRunFromBattle(u8 bank)
 		++effect;
 	}
 	#endif
+	else if ( FlagGet(FLAG_ESCAPE_BOOTS) && !IsRunningFromBattleImpossible())
+	{
+		++effect;
+	}
 	else
 	{
 		if (!(gBattleTypeFlags & BATTLE_TYPE_DOUBLE))

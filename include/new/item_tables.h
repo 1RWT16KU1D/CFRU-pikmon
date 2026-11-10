@@ -1554,6 +1554,10 @@ extern const u32 gBagItem_GiftOfFriendshipTiles[];
 extern const u32 gBagItem_GiftOfFriendshipPal[];
 extern const u32 gBagItem_ShineSpriteTiles[];
 extern const u32 gBagItem_ShineSpritePal[];
+extern const u32 gBagItem_EscapeBootsTiles[];
+extern const u32 gBagItem_EscapeBootsPal[];
+extern const u32 gBagItem_RareCharmTiles[];
+extern const u32 gBagItem_RareCharmPal[];
 
 
 //Funcs
@@ -1771,7 +1775,7 @@ extern const u8 DESC_WHIPPED_DREAM[];
 #define DESC_BRIGHT_POWDER ((const u8 *)0x083D771E)
 #define DESC_WHITE_HERB ((const u8 *)0x083D777C)
 #define DESC_MACHO_BRACE ((const u8 *)0x083D77DF)
-#define DESC_EXP_SHARE ((const u8 *)0x083D783D)
+extern const u8 DESC_EXP_SHARE[];
 #define DESC_QUICK_CLAW ((const u8 *)0x083D789F)
 #define DESC_SOOTHE_BELL ((const u8 *)0x083D7900)
 #define DESC_MENTAL_HERB ((const u8 *)0x083D7969)
@@ -2451,3 +2455,5 @@ extern const u8 DESC_FAIRY_FEATHER[];
 
 extern const u8 DESC_GIFT_OF_FRIENDSHIP[];
 extern const u8 DESC_SHINE_SPRITE[];
+extern const u8 DESC_ESCAPE_BOOTS[];
+extern const u8 DESC_RARE_CHARM[];
