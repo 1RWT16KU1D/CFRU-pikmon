@@ -996,7 +996,7 @@ void atkFE_prefaintmoveendeffects(void)
 						}
 						break;
 
-					case ABILITY_POISONTOUCH: ;
+					case ABILITY_POISONTOUCH:
 							bool8 boil = SpeciesHasBoilingPoint(SPECIES(gBankAttacker));
 							u8 chance = boil ? 20 : 30;
 							if (BankHasRainbow(gBankAttacker))

@@ -1446,6 +1446,14 @@ u8 AbilityBattleEffects(u8 caseID, u8 bank, u8 ability, u8 special, u16 moveArg)
 					BattleScriptPushCursorAndCallback(BattleScript_SwitchInAbilityMsg);
 					effect++;
 				}
+				else if (BATTLER_ALIVE(partner) && ABILITY(bank) == SpeciesHasHospitality(SPECIES(bank)) && !BATTLER_MAX_HP(partner))
+				{
+					gBankTarget = partner;
+					gBattleScripting.bank = bank;
+					gBattleMoveDamage = -MathMax(1, GetBaseMaxHP(partner) / 4);
+					BattleScriptPushCursorAndCallback(BattleScript_HospitalityActivates);
+					effect++;
+				}
 			}
 			break;
 

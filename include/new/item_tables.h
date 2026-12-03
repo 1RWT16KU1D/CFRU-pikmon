@@ -1529,6 +1529,8 @@ extern const u32 gBagItem_spicy_purpleTiles[];
 extern const u32 gBagItem_spicy_purplePal[];
 extern const u32 gBagItem_spicy_iceTiles[];
 extern const u32 gBagItem_spicy_icePal[];
+extern const u32 gBagItem_fetaTiles[];
+extern const u32 gBagItem_fetaPal[];
 extern const u32 gBagItem_spicy_glowTiles[];
 extern const u32 gBagItem_spicy_glowPal[];
 extern const u32 gBagItem_spicy_mossTiles[];

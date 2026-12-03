@@ -120,6 +120,7 @@ ability_battle_scripts.s
 .global BattleScript_MoveEffectConfusion
 .global BattleScript_ToxicDebrisActivates
 .global BattleScript_ToxicDebrisFailure
+.global BattleScript_HospitalityActivates
 
 @ New PikMon Abilities
 .global BattleScript_SweetNectarActivates
@@ -512,6 +513,17 @@ BattleScript_RainDishActivates:
 	graphicalhpupdate BANK_SCRIPTING
 	datahpupdate BANK_SCRIPTING
 	printstring 0x133
+	waitmessage DELAY_1SECOND
+	call BattleScript_AbilityPopUpRevert
+	end3
+
+	BattleScript_HospitalityActivates:
+	call BattleScript_AbilityPopUp
+	playanimation BANK_TARGET ANIM_HEALING_SPARKLES 0x0
+	orword HIT_MARKER HITMARKER_IGNORE_SUBSTITUTE
+	graphicalhpupdate BANK_TARGET
+	datahpupdate BANK_TARGET
+	printstring 0xC5 @STRINGID_PKMNRESTOREDHPUSING
 	waitmessage DELAY_1SECOND
 	call BattleScript_AbilityPopUpRevert
 	end3

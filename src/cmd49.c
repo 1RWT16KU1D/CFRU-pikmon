@@ -187,8 +187,49 @@ void atk49_moveend(void) //All the effects that happen after a move is used
 							gBattleMons[gBankTarget].status2 |= STATUS2_FLINCHED;
 						}
 						break;
-
-					case ABILITY_POISONTOUCH: ;
+					case ABILITY_STEELWORKER:
+						if(SpeciesHasTripleThreat(SPECIES(gBankAttacker))){
+							u8 chance = 20;
+							if (BankHasRainbow(gBankAttacker))
+								chance *= 2;
+							if(umodsi(Random(), 100) < chance && ABILITY(gBankTarget) != ABILITY_SHIELDDUST
+								&& ITEM_EFFECT(gBankTarget) != ITEM_EFFECT_COVERT_CLOAK) {
+								//will have effect, which effect?
+								u8 options = 0;
+								u8 burn = 0;
+								u8 para = 0;
+								u8 frez = 0;
+								if(CanBeBurned(gBankTarget, gBankAttacker, TRUE)){
+									options++;
+									burn = options;
+								}
+								if(CanBeParalyzed(gBankTarget, gBankAttacker, TRUE)){
+									options++;
+									para = options;
+								}
+								if(CanBeFrozen(gBankTarget, gBankAttacker, TRUE)){
+									options++;
+									frez = options;
+								}
+								if (options != 0){
+									options = umodsi(Random(), options);
+									if (options == burn){
+										gBattleCommunication[MOVE_EFFECT_BYTE] = MOVE_EFFECT_BURN;
+									}
+									if (options == para){
+										gBattleCommunication[MOVE_EFFECT_BYTE] = MOVE_EFFECT_PARALYSIS;
+									}
+									if (options == frez){
+										gBattleCommunication[MOVE_EFFECT_BYTE] = MOVE_EFFECT_FREEZE;
+									}
+										BattleScriptPushCursor();
+										gBattlescriptCurrInstr = BattleScript_AbilityApplySecondaryEffect;
+										gHitMarker |= HITMARKER_IGNORE_SAFEGUARD; //Safeguard checked earlier
+										effect++;
+								}
+							}
+						}
+					case ABILITY_POISONTOUCH:
 							bool8 boil = SpeciesHasBoilingPoint(SPECIES(gBankAttacker));
 							u8 chance = boil ? 20 : 30;
 							if (BankHasRainbow(gBankAttacker))

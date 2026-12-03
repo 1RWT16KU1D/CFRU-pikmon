@@ -766,3 +766,6 @@ Fills the area with Rainbows.
 
 #org @gText_AbilityDescription_EmperorsWhistle
 Ups and resists sound moves. Can steal other's Pikmons.
+
+#org @gText_AbilityDescription_Hospitality
+Restores partner's HP when it enters battle.

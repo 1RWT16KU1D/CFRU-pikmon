@@ -4289,6 +4289,8 @@ static u16 AdjustBasePower(struct DamageCalc* data, u16 power)
 		//1.5x Boost
 			if (SpeciesHasRockyPayload(SPECIES(bankAtk)) && data->moveType == TYPE_ROCK)
 				power = (power * 15) / 10;
+			else if(SpeciesHasTripleThreat(SPECIES(bankAtk)) && (data->moveType == TYPE_ICE || data->moveType == TYPE_FIRE || data->moveType == TYPE_ELECTRIC))
+				power = (power * 15) / 10;
 			else if (data->moveType == TYPE_STEEL)
 				power = (power * 15) / 10;
 			break;

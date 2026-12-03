@@ -1355,7 +1355,7 @@ const u32 *const gItemGraphicsTable[ITEMS_COUNT + 1][2] =
 	{gBag_PowderJarTiles, gBag_PowderJarPal},
 	{gBag_RubyTiles, gBag_RubyPal},
 	{gBag_SapphireTiles, gBag_SapphirePal},
-	{gBag_InterrogationTiles, gBag_InterrogationPal},
+	{gBag_InterrogationTiles, gBag_InterrogationPal}, 
 	{gBag_TMFlyingTiles, gBag_TMFlyingPal},  	 // ITEM_TM51_MOVE_ROOST - Voador
 	{gBag_TMFightingTiles, gBag_TMFightingPal},  // ITEM_TM52_MOVE_FOCUSBLAST - Lutador
 	{gBag_TMGrassTiles, gBag_TMGrassPal}, 	 // ITEM_TM53_MOVE_ENERGYBALL - Grama
@@ -1784,12 +1784,10 @@ const u32 *const gItemGraphicsTable[ITEMS_COUNT + 1][2] =
 	{gBagItem_BraceBootsTiles, gBagItem_BraceBootsPal},
 	{gBagItem_TreasureGaugeTiles, gBagItem_TreasureGaugePal},
 
-	// Placeholders
 	{gBagItem_mellonBerryTiles, gBagItem_mellonBerryPal},
 	{gBagItem_softenerTiles, gBagItem_softenerPal},
 	{gBagItem_napsackTiles, gBagItem_napsackPal},
 	{gBagItem_gloomyRockTiles, gBagItem_gloomyRockPal},
-
 
 	{gBagItem_Flare_CannonTiles, gBagItem_Flare_CannonPal},
 	{gBagItem_Shock_TherapistTiles, gBagItem_Shock_TherapistPal},
@@ -1835,7 +1833,7 @@ const u32 *const gItemGraphicsTable[ITEMS_COUNT + 1][2] =
 	{gBagItem_spicy_purpleTiles, gBagItem_spicy_purplePal},
 	{gBagItem_spicy_iceTiles, gBagItem_spicy_icePal},
 	{gBagItem_spicy_glowTiles, gBagItem_spicy_glowPal},
-	{gBag_InterrogationTiles, gBag_InterrogationPal},
+	{gBagItem_fetaTiles, gBagItem_fetaTiles},
 	{gBagItem_spicy_mossTiles, gBagItem_spicy_mossPal},
 	{gBagItem_bitter_mossTiles, gBagItem_bitter_mossPal},
 	{gBagItem_bitter_wateryTiles, gBagItem_bitter_wateryPal},
@@ -7521,7 +7519,7 @@ const struct Item gItemData[] =
 		.secondaryId = 0
 	},
 	{
-		.name = {_O, _l, _d, _SPACE, _A, _m, _b, _e, _r, _END},
+		.name = {_O, _l, _d, _SPACE, _B, _u, _d, _d, _y, _END},
 		.itemId = ITEM_OLD_AMBER,
 		.price = 7000,
 		.holdEffect = 0,
@@ -7569,7 +7567,7 @@ const struct Item gItemData[] =
 		.secondaryId = 0
 	},
 	{
-		.name = {_H, _e, _l, _i, _x, _SPACE, _F, _o, _s, _s, _i, _l, _END},
+		.name = {_C, _r, _g, _e, _SPACE, _R, _e, _a, _c, _t, _o, _r, _END},
 		.itemId = ITEM_HELIX_FOSSIL,
 		.price = 7000,
 		.holdEffect = 0,
@@ -7585,7 +7583,7 @@ const struct Item gItemData[] =
 		.secondaryId = 0
 	},
 	{
-		.name = {_D, _o, _m, _e, _SPACE, _F, _o, _s, _s, _i, _l, _END},
+		.name = {_A, _s, _e, _m, _b, _l, _e, _d, _SPACE, _C, _r, _g, _END},
 		.itemId = ITEM_DOME_FOSSIL,
 		.price = 7000,
 		.holdEffect = 0,
@@ -14859,7 +14857,7 @@ const struct Item gItemData[] =
 	},
 	[ITEM_BITTER_PROG_BERRY]
 	{
-		.name = {_S, _m, _o, _k, _y, _b, _e, _r, _r, _y, _END},
+		.name = {_F, _e, _t, _a, _b, _e, _r, _r, _y, _END},
 		.itemId = ITEM_BITTER_PROG_BERRY,
 		.price = 0,
 		.holdEffect = ITEM_EFFECT_MEGA_STONE,

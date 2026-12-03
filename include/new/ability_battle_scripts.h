@@ -99,6 +99,8 @@ extern const u8 BattleScript_MimicryReturnedToNormal[];
 extern const u8 BattleScript_CramorantCatchPrey[];
 extern const u8 BattleScript_CramorantSpitPrey[];
 
+extern const u8 BattleScript_HospitalityActivates[];
+
 extern const u8 BattleScript_AbilityNoStatLoss[];
 extern const u8 BattleScript_PartnerAbilityNoStatLoss[];
 extern const u8 BattleScript_AbilityNoSpecificStatLoss[];

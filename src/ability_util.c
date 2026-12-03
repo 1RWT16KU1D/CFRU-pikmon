@@ -183,6 +183,10 @@ extern const u8 gText_AbilityName_QuixoticSurge[];
 extern const u8 gText_AbilityDescription_QuixoticSurge[];
 extern const u8 gText_AbilityName_EmperorsWhistle[];
 extern const u8 gText_AbilityDescription_EmperorsWhistle[];
+extern const u8 gText_AbilityName_Hospitality[];
+extern const u8 gText_AbilityDescription_Hospitality[];
+extern const u8 gText_AbilityName_TripleThreat[];
+extern const u8 gText_AbilityDescription_TripleThreat[];
 
 const u8* GetAbilityNameOverride(const u8 ability, const u16 species) //Bypasses the 255 Ability limitation and implements clone Abilities
 {
@@ -456,6 +460,8 @@ const u8* GetAbilityNameOverride(const u8 ability, const u16 species) //Bypasses
 		case ABILITY_CURIOUSMEDICINE:
 			if (SpeciesHasCostar(species))
 				return gText_AbilityName_Costar;
+			else if (SpeciesHasHospitality(species))
+				return gText_AbilityName_Hospitality;
 			break;
 		case ABILITY_HARVEST:
 			if(SpeciesHasCudChew(species))
@@ -504,6 +510,8 @@ const u8* GetAbilityNameOverride(const u8 ability, const u16 species) //Bypasses
 		case ABILITY_STEELWORKER:
 			if (SpeciesHasRockyPayload(species))
 				return gText_AbilityName_RockyPayload;
+			if (SpeciesHasTripleThreat(species))
+				return gText_AbilityName_TripleThreat;
 			break;
 		case ABILITY_GRASSYSURGE:
 			if (SpeciesHasSeedSower(species))
@@ -680,6 +688,8 @@ const u8* GetAbilityDescriptionOverride(const u8 ability, const u16 species) //B
 		case ABILITY_CURIOUSMEDICINE:
 			if (SpeciesHasCostar(species))
 				return gText_AbilityDescription_Costar;
+			else if (SpeciesHasHospitality(species))
+				return gText_AbilityDescription_Hospitality;
 			break;
 		case ABILITY_HARVEST:
 			if(SpeciesHasCudChew(species))
@@ -737,6 +747,8 @@ const u8* GetAbilityDescriptionOverride(const u8 ability, const u16 species) //B
 		case ABILITY_STEELWORKER:
 			if (SpeciesHasRockyPayload(species))
 				return gText_AbilityDescription_RockyPayload;
+			if (SpeciesHasTripleThreat(species))
+				return gText_AbilityDescription_TripleThreat;
 			break;
 		case ABILITY_GRASSYSURGE:
 			if (SpeciesHasSeedSower(species))
@@ -1254,13 +1266,9 @@ bool8 IsWhiteSmokeAbility(u8 ability, u16 species)
 
 	switch (SpeciesToNationalPokedexNum(species))
 	{
-		#if (defined NATIONAL_DEX_TORKOAL && defined NATIONAL_DEX_HEATMOR && defined NATIONAL_DEX_SIZZLIPEDE && defined NATIONAL_DEX_CENTISKORCH)
-		case NATIONAL_DEX_TORKOAL:
-		case NATIONAL_DEX_HEATMOR:
-		case NATIONAL_DEX_SIZZLIPEDE:
-		case NATIONAL_DEX_CENTISKORCH:
+		case NATIONAL_DEX_COALBEETLE:
+		case NATIONAL_DEX_SKITTERJUANA:
 			return TRUE;
-		#endif
 	}
 
 	return FALSE;
@@ -1401,7 +1409,7 @@ bool8 SpeciesHasGoodAsGold(unusedArg u16 species)
 
 bool8 SpeciesHasGuardDog(unusedArg u16 species)
 {
-	return species == SPECIES_OATCHI || species == SPECIES_MOSS || species == SPECIES_ANCIENTSIREHOUND
+	return species == SPECIES_OATCHI || species == SPECIES_MOSS || species == SPECIES_BULBIE || species == MURAL_BULBIE || species == SPECIES_ANCIENTSIREHOUND
 		|| species == SPECIES_ANCIENTSIREHOUND_ICE || species == SPECIES_ANCIENTSIREHOUND_ELECTRIC || species == SPECIES_ANCIENTSIREHOUND_FIRE || species == SPECIES_ANCIENTSIREHOUND_GLOOM;
 }
 
@@ -1486,7 +1494,13 @@ bool8 CheckStatusAny(u8 bank)
 bool8 SpeciesHasRockyPayload(unusedArg u16 species)
 {
 	return species == SPECIES_SKUTTERCHUCK || species == SPECIES_MASTERHOP_MEGA || species == SPECIES_SWOOPINGSNITCHBUG
-	|| species == SPECIES_BUMBLINGSNITCHBUG || species == SPECIES_DIRIGIBUG;
+	|| species == SPECIES_BUMBLINGSNITCHBUG || species == SPECIES_DIRIGIBUG
+	 || species == SPECIES_IWAGEN || species == SPECIES_MORSHUBUG || species == MURAL_IWAGEN || species == MURAL_MORSHUBUG;
+}
+
+bool8 SpeciesHasTripleThreat(unusedArg u16 species)
+{
+	return species == SPECIES_SCORCHCAKE_MEGA;
 }
 
 bool8 SpeciesHasSeedSower(unusedArg u16 species)
@@ -1526,6 +1540,11 @@ bool8 IsFaintedPokemonInParty(void)
 bool8 SpeciesHasSuperSweetSyrup(unusedArg u16 species)
 {
 	return species == SPECIES_GIANTBREADBUG_MEGA;
+}
+
+bool8 SpeciesHasHospitality(unusedArg u16 species)
+{
+	return species == SPECIES_CHIBIROBO || species == MURAL_CHIBIROBO;
 }
 
 bool8 SpeciesHasTeraShift(unusedArg u16 species)
@@ -1679,7 +1698,7 @@ bool8 SpeciesHasSparkly(unusedArg u16 species)
 
 bool8 SpeciesHasBigSteps(unusedArg u16 species)
 {
-	return species == SPECIES_BALDYLONGLEGS || species == SPECIES_SHAGGYLONGLEGS || species == SPECIES_ELONGATEDCRUSHBLAT;
+	return species == SPECIES_BALDYLONGLEGS || species == SPECIES_SHAGGYLONGLEGS || species == SPECIES_ELONGATEDCRUSHBLAT || species == SPECIES_WALUIGIWOG || species == MURAL_WALUIGIWOG;
 }
 
 bool8 SpeciesHasTatteredWeb(unusedArg u16 species)
@@ -1698,6 +1717,8 @@ u8 SpeciesHasAerilateType(unusedArg u16 species)
 		case SPECIES_OATCHI_MEGA :
 		case SPECIES_FIREFLAPBULBORB :
 		case SPECIES_SOUL_RED :
+		case SPECIES_WALUIGIWOG :
+		case MURAL_WALUIGIWOG :
 			return TYPE_FIRE; //inflammate
 
 		case SPECIES_WATERYBLOWHOG :
@@ -1753,7 +1774,7 @@ bool8 SpeciesHasSnowAngel(unusedArg u16 species){
 }
 
 bool8 SpeciesHasQuixoticSurge(unusedArg u16 species){
-	return (species==SPECIES_TITANDWEEVIL);
+	return (species==SPECIES_TITANDWEEVIL || species==SPECIES_STEPHAN || species==MURAL_STEPHAN);
 }
 
 bool8 SpeciesHasWhistle(unusedArg u16 species){
